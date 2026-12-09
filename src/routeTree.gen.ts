@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LayoutShiftsRouteImport } from './routes/layout-shifts'
+import { Route as PreconnectRouteImport } from './routes/preconnect'
+import { Route as PreloadRouteImport } from './routes/preload'
+import { Route as ScriptParsingRouteImport } from './routes/script-parsing'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +31,81 @@ const LayoutShiftsRoute = LayoutShiftsRouteImport.update({
   path: '/layout-shifts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PreconnectRoute = PreconnectRouteImport.update({
+  id: '/preconnect',
+  path: '/preconnect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreloadRoute = PreloadRouteImport.update({
+  id: '/preload',
+  path: '/preload',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScriptParsingRoute = ScriptParsingRouteImport.update({
+  id: '/script-parsing',
+  path: '/script-parsing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
+  '/preconnect': typeof PreconnectRoute
+  '/preload': typeof PreloadRoute
+  '/script-parsing': typeof ScriptParsingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
+  '/preconnect': typeof PreconnectRoute
+  '/preload': typeof PreloadRoute
+  '/script-parsing': typeof ScriptParsingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
+  '/preconnect': typeof PreconnectRoute
+  '/preload': typeof PreloadRoute
+  '/script-parsing': typeof ScriptParsingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/lab' | '/layout-shifts'
+  fullPaths:
+    | '/'
+    | '/lab'
+    | '/layout-shifts'
+    | '/preconnect'
+    | '/preload'
+    | '/script-parsing'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/lab' | '/layout-shifts'
-  id: '__root__' | '/' | '/lab' | '/layout-shifts'
+  to:
+    | '/'
+    | '/lab'
+    | '/layout-shifts'
+    | '/preconnect'
+    | '/preload'
+    | '/script-parsing'
+  id:
+    | '__root__'
+    | '/'
+    | '/lab'
+    | '/layout-shifts'
+    | '/preconnect'
+    | '/preload'
+    | '/script-parsing'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   LabRoute: typeof LabRoute
   LayoutShiftsRoute: typeof LayoutShiftsRoute
+  PreconnectRoute: typeof PreconnectRoute
+  PreloadRoute: typeof PreloadRoute
+  ScriptParsingRoute: typeof ScriptParsingRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +131,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutShiftsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/preconnect': {
+      id: '/preconnect'
+      path: '/preconnect'
+      fullPath: '/preconnect'
+      preLoaderRoute: typeof PreconnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preload': {
+      id: '/preload'
+      path: '/preload'
+      fullPath: '/preload'
+      preLoaderRoute: typeof PreloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/script-parsing': {
+      id: '/script-parsing'
+      path: '/script-parsing'
+      fullPath: '/script-parsing'
+      preLoaderRoute: typeof ScriptParsingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +159,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   LabRoute: LabRoute,
   LayoutShiftsRoute: LayoutShiftsRoute,
+  PreconnectRoute: PreconnectRoute,
+  PreloadRoute: PreloadRoute,
+  ScriptParsingRoute: ScriptParsingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

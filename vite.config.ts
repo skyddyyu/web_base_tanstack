@@ -2,9 +2,10 @@ import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { scriptLoadingLabs } from './lab/script-loading.ts'
 
 export default defineConfig({
   server: { port: 3000 },
   resolve: { tsconfigPaths: true },
-  plugins: [tailwindcss(), tanstackStart(), react()],
+  plugins: [scriptLoadingLabs(), tailwindcss(), tanstackStart(), react()],
 })

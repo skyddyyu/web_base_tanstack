@@ -48,7 +48,7 @@ function RootLayout() {
             <span aria-hidden="true" className="size-2.5 rounded-sm bg-teal-600" />
             页面加载实验室
           </Link>
-          <nav aria-label="主导航" className="flex gap-1">
+          <nav aria-label="主导航" className="flex flex-wrap gap-1">
             <Link to="/" activeOptions={{ exact: true }} className={navClass}>
               首页
             </Link>
@@ -57,6 +57,15 @@ function RootLayout() {
             </Link>
             <Link to="/layout-shifts" className={navClass}>
               布局偏移
+            </Link>
+            <Link to="/script-parsing" className={navClass}>
+              脚本阻塞
+            </Link>
+            <Link to="/preconnect" className={navClass}>
+              preconnect
+            </Link>
+            <Link to="/preload" className={navClass}>
+              preload
             </Link>
           </nav>
         </div>

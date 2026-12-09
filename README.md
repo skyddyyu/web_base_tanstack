@@ -29,6 +29,30 @@ npm run dev
 
 案例源码位于 `src/routes/layout-shifts.tsx`。
 
+## 脚本阻塞 HTML 解析案例
+
+在本机运行 `npm run dev`，或先构建再运行 `npm run preview`，然后打开 `/script-parsing`。Vite 会同时启动一个独立的 HTTP 脚本服务，使用 `127.0.0.1` 的随机端口。两个版本加载相同的模拟脚本，所有实验响应禁用缓存，Runtime 延迟 700 ms，插件延迟 1400 ms。
+
+1. 依次运行原始版（普通经典脚本）和优化版（Runtime 用 `defer`，独立插件用 `async`）。观察预览框里正文出现的时机，并比较表格中 HTML 尾部标记、脚本执行、`DOMContentLoaded` 和 `load` 的时间。
+2. 用页面下方的链接分别打开两份实验文档。在 Chrome DevTools 的 **Performance** 面板录制刷新，比较主线程的 **Parse HTML** 与脚本执行。在 **Network** 中核对脚本请求使用的独立端口。预加载扫描器可能提前发现后续脚本，因此网络请求并行时，主解析器仍可能在等待脚本执行。
+3. 对比优化版的正文、`DOMContentLoaded` 和 `load`。`defer` 在解析结束后执行并让 `DOMContentLoaded` 等待。`async` 允许下载与解析并行，下载结束时仍可能因为执行任务打断解析。 [HTML script 元素](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script) · [第三方 JavaScript 加载指南](https://web.dev/articles/efficiently-load-third-party-javascript)
+
+实验页面位于 `src/routes/script-parsing.tsx`，原始 HTML 位于 `lab/script-parsing.ts`，共用的脚本服务位于 `lab/script-server.ts`。
+
+## preconnect 案例
+
+打开 `/preconnect`，在 Chrome DevTools 的 **Network** 面板中用 `plugin.js` 过滤请求。保持相同的网络设置并依次运行无提示和有提示两版。每次运行使用脚本服务的独立临时端口，避免前一次实验的连接被复用。两版都在 HTML 首段发出约 900 ms 后发送相同的异步脚本标签。有提示的版本会在首段加入 `<link rel="preconnect">`。
+
+点开各自的脚本请求，比较 **Timing → Initial connection** 和 **Waiting for server response**。复用已预热的连接时，脚本请求通常没有 Initial connection 阶段，服务端的响应延迟仍约为 1400 ms。页面同时显示 Resource Timing 和服务端的 `socket-age`，后者是该请求所用的 TCP 连接从建立到收到请求的时间。
+
+实验使用环回 IP 和 HTTP，TCP 握手在本机可能短到在瀑布图上难以分辨。`socket-age` 能辅助确认连接是否真的提前建立。对使用域名和 HTTPS 的关键独立源，还可以提前进行 DNS 查询和 TLS 握手。 [Chrome Network Timing](https://developer.chrome.com/docs/devtools/network/reference#timing-explanation) · [preconnect 指南](https://web.dev/learn/performance/resource-hints/)
+
+## preload 与 preconnect 对比
+
+打开 `/preload` 并依次运行两版。两份实验文档使用与脚本阻塞案例相同的独立脚本服务、完全相同的 `plugin.js` URL 和相同的 1400 ms 脚本响应延迟。浏览器可以在各次运行间复用连接，实验对比的是脚本 HTTP 请求的发起时间。响应使用 `Cache-Control: no-store`。
+
+在 Chrome DevTools 的 **Network** 面板分别录制两版，以各自的 HTML 请求为起点读取 **Waterfall**。`preconnect` 版先提示浏览器连接独立源，约 900 ms 后第二段 HTML 到达，脚本请求才发起。`preload` 版在首段 HTML 用 `<link rel="preload" as="script">` 提前发起下载，晚到的 `<script>` 使用同一份资源。也可以查看脚本的 **Initiator**，并用页面的时间轴和计时表核对请求、标签和执行时刻。 [MDN preload](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload) · [Chrome Network 参考](https://developer.chrome.com/docs/devtools/network/reference)
+
 ## 项目入口
 
 - `src/routes/` 存放文件路由和共享布局。TanStack Start 会更新 `src/routeTree.gen.ts`。

@@ -27,6 +27,24 @@ function HomePage() {
         >
           布局偏移案例
         </Link>
+        <Link
+          to="/script-parsing"
+          className={cn(buttonVariants({ variant: 'outline' }), 'h-11 px-5')}
+        >
+          脚本阻塞案例
+        </Link>
+        <Link
+          to="/preconnect"
+          className={cn(buttonVariants({ variant: 'outline' }), 'h-11 px-5')}
+        >
+          preconnect 案例
+        </Link>
+        <Link
+          to="/preload"
+          className={cn(buttonVariants({ variant: 'outline' }), 'h-11 px-5')}
+        >
+          preload 案例
+        </Link>
       </div>
     </section>
   )
