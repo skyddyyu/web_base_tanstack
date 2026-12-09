@@ -4,8 +4,8 @@ import type { Socket } from 'node:net'
 import { scriptParsingMarks } from '../src/lib/script-parsing-lab.ts'
 
 const scripts = {
-  '/runtime.js': { delay: 700, mark: scriptParsingMarks.runtime },
-  '/plugin.js': { delay: 1400, mark: scriptParsingMarks.plugin },
+  '/runtime.js': { delay: 2000, mark: scriptParsingMarks.runtime },
+  '/plugin.js': { delay: 4000, mark: scriptParsingMarks.plugin },
 } as const
 
 export async function startScriptServer() {
