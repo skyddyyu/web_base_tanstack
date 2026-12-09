@@ -14,6 +14,8 @@ const variants = [
 
 type Variant = (typeof variants)[number]['id']
 
+// Chrome 会排除用户输入后 500ms 内的偏移（hadRecentInput）
+// const delayMs = 300
 const delayMs = 1200
 
 function LayoutShiftsPage() {
