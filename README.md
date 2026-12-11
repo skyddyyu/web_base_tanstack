@@ -4,18 +4,18 @@
 
 ## 本地启动
 
-需要 Node.js 22.12 或更高版本。
+需要 Node.js 22.12 或更高版本，以及 pnpm 12.18.0。
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000)。用 `npm run typecheck` 检查类型，用 `npm run build` 构建生产产物。
+打开 [http://localhost:3000](http://localhost:3000)。用 `pnpm run typecheck` 检查类型，用 `pnpm run build` 构建生产产物。
 
 ## 记录加载基线
 
-1. 运行 `npm run build` 和 `npm run preview`，打开终端显示的预览地址。
+1. 运行 `pnpm run build` 和 `pnpm run preview`，打开终端显示的预览地址。
 2. 在 Chrome DevTools 的 Network 面板中启用 **Disable cache**，直接刷新 `/lab`，记录文档请求的 TTFB、JS/CSS 请求数和传输体积。
 3. 从首页打开「性能优化」下的「加载测量」，清空请求列表后点击「加载基线」，观察站内导航请求了哪些资源。点击「增加计数」，确认页面可交互。
 
@@ -31,7 +31,7 @@ npm run dev
 
 ## 脚本阻塞 HTML 解析案例
 
-在本机运行 `npm run dev`，或先构建再运行 `npm run preview`，然后打开 `/script-parsing`。Vite 会同时启动一个独立的 HTTP 脚本服务，使用 `127.0.0.1` 的随机端口。两个版本加载相同的模拟脚本，所有实验响应禁用缓存，Runtime 延迟 700 ms，插件延迟 1400 ms。
+在本机运行 `pnpm run dev`，或先构建再运行 `pnpm run preview`，然后打开 `/script-parsing`。Vite 会同时启动一个独立的 HTTP 脚本服务，使用 `127.0.0.1` 的随机端口。两个版本加载相同的模拟脚本，所有实验响应禁用缓存，Runtime 延迟 700 ms，插件延迟 1400 ms。
 
 1. 依次运行原始版（普通经典脚本）和优化版（Runtime 用 `defer`，独立插件用 `async`）。观察预览框里正文出现的时机，并比较表格中 HTML 尾部标记、脚本执行、`DOMContentLoaded` 和 `load` 的时间。
 2. 用页面下方的链接分别打开两份实验文档。在 Chrome DevTools 的 **Performance** 面板录制刷新，比较主线程的 **Parse HTML** 与脚本执行。在 **Network** 中核对脚本请求使用的独立端口。预加载扫描器可能提前发现后续脚本，因此网络请求并行时，主解析器仍可能在等待脚本执行。
@@ -61,5 +61,5 @@ npm run dev
 
 - `src/routes/` 存放文件路由和共享布局。TanStack Start 会更新 `src/routeTree.gen.ts`。
 - `src/lib/catalog.ts` 定义首页、下拉菜单和目录页共用的大目录、子目录与案例入口。
-- `src/components/ui/` 存放 shadcn/ui 组件源码。用 `npm exec -- shadcn add <组件名>` 添加组件。
+- `src/components/ui/` 存放 shadcn/ui 组件源码。用 `pnpm exec shadcn add <组件名>` 添加组件。
 - `src/styles.css` 定义 Tailwind CSS 和 shadcn/ui 主题。
