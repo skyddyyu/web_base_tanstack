@@ -56,9 +56,6 @@ export function SiteHeader({ pathname, activeCategory }: { pathname: string; act
         </Link>
 
         <nav ref={navRef} aria-label="主导航" className="flex flex-wrap items-center gap-x-1 gap-y-1">
-          <Link to="/" activeOptions={{ exact: true }} className={cn(navClass, 'aria-[current=page]:bg-teal-50 aria-[current=page]:text-teal-950')}>
-            首页
-          </Link>
           {catalog.map((category) => {
             const isOpen = openCategory === category.id
             const menuId = `nav-${category.id}`
