@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DataUrlRouteImport } from './routes/data-url'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LayoutShiftsRouteImport } from './routes/layout-shifts'
 import { Route as PreconnectRouteImport } from './routes/preconnect'
@@ -21,6 +22,11 @@ import { Route as CatalogCategoryTopicRouteImport } from './routes/catalog/$cate
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DataUrlRoute = DataUrlRouteImport.update({
+  id: '/data-url',
+  path: '/data-url',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -61,6 +67,7 @@ const CatalogCategoryTopicRoute = CatalogCategoryTopicRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/data-url': typeof DataUrlRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/data-url': typeof DataUrlRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
@@ -82,6 +90,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/data-url': typeof DataUrlRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/data-url'
     | '/lab'
     | '/layout-shifts'
     | '/preconnect'
@@ -104,6 +114,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/data-url'
     | '/lab'
     | '/layout-shifts'
     | '/preconnect'
@@ -114,6 +125,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/data-url'
     | '/lab'
     | '/layout-shifts'
     | '/preconnect'
@@ -125,6 +137,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DataUrlRoute: typeof DataUrlRoute
   LabRoute: typeof LabRoute
   LayoutShiftsRoute: typeof LayoutShiftsRoute
   PreconnectRoute: typeof PreconnectRoute
@@ -141,6 +154,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/data-url': {
+      id: '/data-url'
+      path: '/data-url'
+      fullPath: '/data-url'
+      preLoaderRoute: typeof DataUrlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -197,6 +217,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DataUrlRoute: DataUrlRoute,
   LabRoute: LabRoute,
   LayoutShiftsRoute: LayoutShiftsRoute,
   PreconnectRoute: PreconnectRoute,

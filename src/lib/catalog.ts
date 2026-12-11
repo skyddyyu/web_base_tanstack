@@ -1,7 +1,7 @@
 export const siteName = 'Web 基础学习实验室'
 
 type LearningCase = {
-  to: '/lab' | '/layout-shifts' | '/script-parsing' | '/preconnect' | '/preload'
+  to: '/lab' | '/layout-shifts' | '/script-parsing' | '/preconnect' | '/preload' | '/data-url'
   title: string
   description: string
 }
@@ -45,11 +45,12 @@ export const catalog: Category[] = [
       {
         id: 'resource-loading',
         title: '资源加载',
-        description: '对比脚本执行、连接建立和资源请求分别发生在什么时候。',
+        description: '观察脚本何时执行、连接何时建立，以及资源如何加载。',
         cases: [
           { to: '/script-parsing', title: '脚本阻塞 HTML 解析', description: '比较普通脚本、defer 和 async 的执行时机。' },
           { to: '/preconnect', title: 'preconnect 对比实验', description: '在请求发起前预热连接，观察连接时间的变化。' },
           { to: '/preload', title: 'preload 与 preconnect', description: '对比提前下载资源和提前建立连接的效果。' },
+          { to: '/data-url', title: '数据网址（Data URL）', description: '对比同一张图片的内嵌与 HTTP 加载，动手编码并读取文本。' },
         ],
       },
     ],

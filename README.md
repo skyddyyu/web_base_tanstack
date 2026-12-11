@@ -53,6 +53,10 @@ npm run dev
 
 在 Chrome DevTools 的 **Network** 面板分别录制两版，以各自的 HTML 请求为起点读取 **Waterfall**。`preconnect` 版先提示浏览器连接独立源，约 900 ms 后第二段 HTML 到达，脚本请求才发起。`preload` 版在首段 HTML 用 `<link rel="preload" as="script">` 提前发起下载，晚到的 `<script>` 使用同一份资源。也可以查看脚本的 **Initiator**，并用页面的时间轴和计时表核对请求、标签和执行时刻。 [MDN preload](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel/preload) · [Chrome Network 参考](https://developer.chrome.com/docs/devtools/network/reference)
 
+## 数据网址（Data URL）案例
+
+打开 `/data-url`，从「性能优化 → 资源加载」也能进入。点击「加载两张图片」，在 Chrome DevTools 的 **Network** 面板比较同一个 PNG 的 `data:` 记录和 HTTP 请求。保持实验页面打开，切换 **Offline** 后再运行一次，观察两种加载方式各自的结果。页面还提供可编辑的文本示例，能查看百分号编码后的 URL 和 `fetch()` 读出的内容。
+
 ## 项目入口
 
 - `src/routes/` 存放文件路由和共享布局。TanStack Start 会更新 `src/routeTree.gen.ts`。
