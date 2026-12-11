@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
+import { siteName } from '@/lib/catalog'
 import { Button } from '@/components/ui/button'
 import {
   Card,
@@ -10,7 +11,7 @@ import {
 } from '@/components/ui/card'
 
 export const Route = createFileRoute('/lab')({
-  head: () => ({ meta: [{ title: '加载基线 · 页面加载实验室' }] }),
+  head: () => ({ meta: [{ title: `加载基线 · ${siteName}` }] }),
   component: LabPage,
 })
 

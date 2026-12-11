@@ -128,3 +128,9 @@
     @apply font-sans;
     }
 }
+
+.catalog-hero-art {
+  background-image: radial-gradient(circle, rgb(155 219 189 / 26%) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to right, transparent, black 22%, black 82%, transparent);
+}

@@ -1,10 +1,11 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { siteName } from '@/lib/catalog'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { scriptParsingMarks, scriptParsingVariants } from '@/lib/script-parsing-lab'
 
 export const Route = createFileRoute('/script-parsing')({
-  head: () => ({ meta: [{ title: '脚本阻塞 HTML 解析 · 页面加载实验室' }] }),
+  head: () => ({ meta: [{ title: `脚本阻塞 HTML 解析 · ${siteName}` }] }),
   component: ScriptParsingPage,
 })
 

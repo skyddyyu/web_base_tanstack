@@ -1,9 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
+import { siteName } from '@/lib/catalog'
 
 export const Route = createFileRoute('/layout-shifts')({
-  head: () => ({ meta: [{ title: '布局偏移 · 页面加载实验室' }] }),
+  head: () => ({ meta: [{ title: `布局偏移 · ${siteName}` }] }),
   component: LayoutShiftsPage,
 })
 

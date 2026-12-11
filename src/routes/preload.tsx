@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { siteName } from '@/lib/catalog'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { scriptDiscoveryDelay } from '@/lib/preconnect-lab'
@@ -6,7 +7,7 @@ import { preloadVariants, scriptTagMark } from '@/lib/preload-lab'
 import { scriptParsingMarks } from '@/lib/script-parsing-lab'
 
 export const Route = createFileRoute('/preload')({
-  head: () => ({ meta: [{ title: 'preload 与 preconnect · 页面加载实验室' }] }),
+  head: () => ({ meta: [{ title: `preload 与 preconnect · ${siteName}` }] }),
   component: PreloadPage,
 })
 

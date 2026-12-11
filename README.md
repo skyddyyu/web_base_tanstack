@@ -1,4 +1,4 @@
-# 页面加载实验室
+# Web 基础学习实验室
 
 基于 TanStack Start、TanStack Router、React、TypeScript、Vite 和 shadcn/ui 的学习项目。应用默认使用服务端渲染（SSR）。
 
@@ -17,7 +17,7 @@ npm run dev
 
 1. 运行 `npm run build` 和 `npm run preview`，打开终端显示的预览地址。
 2. 在 Chrome DevTools 的 Network 面板中启用 **Disable cache**，直接刷新 `/lab`，记录文档请求的 TTFB、JS/CSS 请求数和传输体积。
-3. 返回首页并清空请求列表，再点击「打开加载基线」，观察站内导航请求了哪些资源。点击「增加计数」，确认页面可交互。
+3. 从首页打开「性能优化」下的「加载测量」，清空请求列表后点击「加载基线」，观察站内导航请求了哪些资源。点击「增加计数」，确认页面可交互。
 
 后续可从 `src/routes/lab.tsx` 扩展实验，在相同设备和网络条件下对比代码分割、路由预加载和资源缓存的效果。
 
@@ -56,5 +56,6 @@ npm run dev
 ## 项目入口
 
 - `src/routes/` 存放文件路由和共享布局。TanStack Start 会更新 `src/routeTree.gen.ts`。
+- `src/lib/catalog.ts` 定义首页、下拉菜单和目录页共用的大目录、子目录与案例入口。
 - `src/components/ui/` 存放 shadcn/ui 组件源码。用 `npm exec -- shadcn add <组件名>` 添加组件。
 - `src/styles.css` 定义 Tailwind CSS 和 shadcn/ui 主题。

@@ -1,10 +1,11 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { siteName } from '@/lib/catalog'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { preconnectVariants, scriptDiscoveryDelay } from '@/lib/preconnect-lab'
 
 export const Route = createFileRoute('/preconnect')({
-  head: () => ({ meta: [{ title: 'preconnect 对比 · 页面加载实验室' }] }),
+  head: () => ({ meta: [{ title: `preconnect 对比 · ${siteName}` }] }),
   component: PreconnectPage,
 })
 

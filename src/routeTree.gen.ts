@@ -15,6 +15,8 @@ import { Route as LayoutShiftsRouteImport } from './routes/layout-shifts'
 import { Route as PreconnectRouteImport } from './routes/preconnect'
 import { Route as PreloadRouteImport } from './routes/preload'
 import { Route as ScriptParsingRouteImport } from './routes/script-parsing'
+import { Route as CatalogCategoryIndexRouteImport } from './routes/catalog/$category/index'
+import { Route as CatalogCategoryTopicRouteImport } from './routes/catalog/$category/$topic'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +48,16 @@ const ScriptParsingRoute = ScriptParsingRouteImport.update({
   path: '/script-parsing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogCategoryIndexRoute = CatalogCategoryIndexRouteImport.update({
+  id: '/catalog/$category/',
+  path: '/catalog/$category/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogCategoryTopicRoute = CatalogCategoryTopicRouteImport.update({
+  id: '/catalog/$category/$topic',
+  path: '/catalog/$category/$topic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +66,8 @@ export interface FileRoutesByFullPath {
   '/preconnect': typeof PreconnectRoute
   '/preload': typeof PreloadRoute
   '/script-parsing': typeof ScriptParsingRoute
+  '/catalog/$category/$topic': typeof CatalogCategoryTopicRoute
+  '/catalog/$category/': typeof CatalogCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +76,8 @@ export interface FileRoutesByTo {
   '/preconnect': typeof PreconnectRoute
   '/preload': typeof PreloadRoute
   '/script-parsing': typeof ScriptParsingRoute
+  '/catalog/$category/$topic': typeof CatalogCategoryTopicRoute
+  '/catalog/$category': typeof CatalogCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +87,8 @@ export interface FileRoutesById {
   '/preconnect': typeof PreconnectRoute
   '/preload': typeof PreloadRoute
   '/script-parsing': typeof ScriptParsingRoute
+  '/catalog/$category/$topic': typeof CatalogCategoryTopicRoute
+  '/catalog/$category/': typeof CatalogCategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +99,8 @@ export interface FileRouteTypes {
     | '/preconnect'
     | '/preload'
     | '/script-parsing'
+    | '/catalog/$category/$topic'
+    | '/catalog/$category/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +109,8 @@ export interface FileRouteTypes {
     | '/preconnect'
     | '/preload'
     | '/script-parsing'
+    | '/catalog/$category/$topic'
+    | '/catalog/$category'
   id:
     | '__root__'
     | '/'
@@ -97,6 +119,8 @@ export interface FileRouteTypes {
     | '/preconnect'
     | '/preload'
     | '/script-parsing'
+    | '/catalog/$category/$topic'
+    | '/catalog/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +130,8 @@ export interface RootRouteChildren {
   PreconnectRoute: typeof PreconnectRoute
   PreloadRoute: typeof PreloadRoute
   ScriptParsingRoute: typeof ScriptParsingRoute
+  CatalogCategoryTopicRoute: typeof CatalogCategoryTopicRoute
+  CatalogCategoryIndexRoute: typeof CatalogCategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +178,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScriptParsingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/catalog/$category/': {
+      id: '/catalog/$category/'
+      path: '/catalog/$category'
+      fullPath: '/catalog/$category/'
+      preLoaderRoute: typeof CatalogCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalog/$category/$topic': {
+      id: '/catalog/$category/$topic'
+      path: '/catalog/$category/$topic'
+      fullPath: '/catalog/$category/$topic'
+      preLoaderRoute: typeof CatalogCategoryTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +202,8 @@ const rootRouteChildren: RootRouteChildren = {
   PreconnectRoute: PreconnectRoute,
   PreloadRoute: PreloadRoute,
   ScriptParsingRoute: ScriptParsingRoute,
+  CatalogCategoryTopicRoute: CatalogCategoryTopicRoute,
+  CatalogCategoryIndexRoute: CatalogCategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
