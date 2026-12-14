@@ -15,6 +15,7 @@ import { Route as LabRouteImport } from './routes/lab'
 import { Route as LayoutShiftsRouteImport } from './routes/layout-shifts'
 import { Route as PreconnectRouteImport } from './routes/preconnect'
 import { Route as PreloadRouteImport } from './routes/preload'
+import { Route as ReflowRouteImport } from './routes/reflow'
 import { Route as ScriptParsingRouteImport } from './routes/script-parsing'
 import { Route as CatalogCategoryIndexRouteImport } from './routes/catalog/$category/index'
 import { Route as CatalogCategoryTopicRouteImport } from './routes/catalog/$category/$topic'
@@ -49,6 +50,11 @@ const PreloadRoute = PreloadRouteImport.update({
   path: '/preload',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReflowRoute = ReflowRouteImport.update({
+  id: '/reflow',
+  path: '/reflow',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScriptParsingRoute = ScriptParsingRouteImport.update({
   id: '/script-parsing',
   path: '/script-parsing',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
   '/preload': typeof PreloadRoute
+  '/reflow': typeof ReflowRoute
   '/script-parsing': typeof ScriptParsingRoute
   '/catalog/$category/$topic': typeof CatalogCategoryTopicRoute
   '/catalog/$category/': typeof CatalogCategoryIndexRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
   '/preload': typeof PreloadRoute
+  '/reflow': typeof ReflowRoute
   '/script-parsing': typeof ScriptParsingRoute
   '/catalog/$category/$topic': typeof CatalogCategoryTopicRoute
   '/catalog/$category': typeof CatalogCategoryIndexRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
   '/preload': typeof PreloadRoute
+  '/reflow': typeof ReflowRoute
   '/script-parsing': typeof ScriptParsingRoute
   '/catalog/$category/$topic': typeof CatalogCategoryTopicRoute
   '/catalog/$category/': typeof CatalogCategoryIndexRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/layout-shifts'
     | '/preconnect'
     | '/preload'
+    | '/reflow'
     | '/script-parsing'
     | '/catalog/$category/$topic'
     | '/catalog/$category/'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/layout-shifts'
     | '/preconnect'
     | '/preload'
+    | '/reflow'
     | '/script-parsing'
     | '/catalog/$category/$topic'
     | '/catalog/$category'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/layout-shifts'
     | '/preconnect'
     | '/preload'
+    | '/reflow'
     | '/script-parsing'
     | '/catalog/$category/$topic'
     | '/catalog/$category/'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   LayoutShiftsRoute: typeof LayoutShiftsRoute
   PreconnectRoute: typeof PreconnectRoute
   PreloadRoute: typeof PreloadRoute
+  ReflowRoute: typeof ReflowRoute
   ScriptParsingRoute: typeof ScriptParsingRoute
   CatalogCategoryTopicRoute: typeof CatalogCategoryTopicRoute
   CatalogCategoryIndexRoute: typeof CatalogCategoryIndexRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreloadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reflow': {
+      id: '/reflow'
+      path: '/reflow'
+      fullPath: '/reflow'
+      preLoaderRoute: typeof ReflowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/script-parsing': {
       id: '/script-parsing'
       path: '/script-parsing'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   LayoutShiftsRoute: LayoutShiftsRoute,
   PreconnectRoute: PreconnectRoute,
   PreloadRoute: PreloadRoute,
+  ReflowRoute: ReflowRoute,
   ScriptParsingRoute: ScriptParsingRoute,
   CatalogCategoryTopicRoute: CatalogCategoryTopicRoute,
   CatalogCategoryIndexRoute: CatalogCategoryIndexRoute,
