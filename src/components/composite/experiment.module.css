@@ -1,0 +1,48 @@
+.track {
+  position: relative;
+  container-type: inline-size;
+  height: 48px;
+}
+
+.track:only-child {
+  grid-column: 1 / -1;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  border-top: 1px dashed #99c7bd;
+}
+
+.card {
+  /* 100cqw 是轨道宽度；两种动画共用同一个终点。 */
+  --distance: max(0px, 100cqw - 112px);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 112px;
+  height: 48px;
+  animation-duration: 1.25s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 4;
+  animation-direction: alternate;
+}
+
+.position .card {
+  animation-name: slideLeft;
+}
+
+.translate .card {
+  animation-name: slideTransform;
+}
+
+@keyframes slideLeft {
+  from { left: 0; }
+  to { left: var(--distance); }
+}
+
+@keyframes slideTransform {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--distance)); }
+}

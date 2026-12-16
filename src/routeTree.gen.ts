@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompositeRouteImport } from './routes/composite'
 import { Route as DataUrlRouteImport } from './routes/data-url'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LayoutShiftsRouteImport } from './routes/layout-shifts'
@@ -24,6 +25,11 @@ import { Route as CatalogCategoryTopicRouteImport } from './routes/catalog/$cate
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompositeRoute = CompositeRouteImport.update({
+  id: '/composite',
+  path: '/composite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataUrlRoute = DataUrlRouteImport.update({
@@ -79,6 +85,7 @@ const CatalogCategoryTopicRoute = CatalogCategoryTopicRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/composite': typeof CompositeRoute
   '/data-url': typeof DataUrlRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/composite': typeof CompositeRoute
   '/data-url': typeof DataUrlRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/composite': typeof CompositeRoute
   '/data-url': typeof DataUrlRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/composite'
     | '/data-url'
     | '/lab'
     | '/layout-shifts'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/composite'
     | '/data-url'
     | '/lab'
     | '/layout-shifts'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/composite'
     | '/data-url'
     | '/lab'
     | '/layout-shifts'
@@ -161,6 +173,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompositeRoute: typeof CompositeRoute
   DataUrlRoute: typeof DataUrlRoute
   LabRoute: typeof LabRoute
   LayoutShiftsRoute: typeof LayoutShiftsRoute
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/composite': {
+      id: '/composite'
+      path: '/composite'
+      fullPath: '/composite'
+      preLoaderRoute: typeof CompositeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data-url': {
@@ -257,6 +277,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompositeRoute: CompositeRoute,
   DataUrlRoute: DataUrlRoute,
   LabRoute: LabRoute,
   LayoutShiftsRoute: LayoutShiftsRoute,
