@@ -1,0 +1,72 @@
+.card {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  padding: 12px;
+  border-radius: 12px;
+  background: white;
+  color: #171717;
+  outline: 1px solid #e5e5e5;
+  outline-offset: -1px;
+  --peak-shadow: 0 8px 20px rgb(0 0 0 / 0.25);
+}
+
+/* 伪元素始终存在，切换实验时不改变卡片结构。 */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: var(--peak-shadow);
+  opacity: 0;
+}
+
+.direct {
+  animation: shadow 1s ease-in-out 5;
+}
+
+@keyframes shadow {
+  0%, 100% { box-shadow: 0 8px 20px rgb(0 0 0 / 0); }
+  50% { box-shadow: var(--peak-shadow); }
+}
+
+.fade::after {
+  animation: fadeShadow 1s ease-in-out 5;
+}
+
+@keyframes fadeShadow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.mug {
+  position: relative;
+  width: 42px;
+  height: 38px;
+  margin-right: 10px;
+  border-radius: 50% 50% 40% 40% / 12% 12% 28% 28%;
+  background: currentColor;
+}
+
+.mug::before {
+  content: '';
+  position: absolute;
+  inset: 2px 3px auto;
+  height: 6px;
+  border-radius: 50%;
+  background: #563c2d;
+  border: 1px solid #ffffffb3;
+}
+
+.mug::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: -12px;
+  width: 16px;
+  height: 23px;
+  border: 5px solid currentColor;
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+}

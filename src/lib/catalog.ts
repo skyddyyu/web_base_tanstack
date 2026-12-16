@@ -1,7 +1,7 @@
 export const siteName = 'Web 基础学习实验室'
 
 type LearningCase = {
-  to: '/lab' | '/layout-shifts' | '/reflow' | '/script-parsing' | '/preconnect' | '/preload' | '/data-url'
+  to: '/lab' | '/layout-shifts' | '/reflow' | '/repaint' | '/script-parsing' | '/preconnect' | '/preload' | '/data-url'
   title: string
   description: string
 }
@@ -37,10 +37,11 @@ export const catalog: Category[] = [
       {
         id: 'rendering',
         title: '渲染与布局',
-        description: '观察内容插入引起的布局偏移，比较不同 DOM 读写顺序的布局开销。',
+        description: '观察布局偏移，比较 DOM 读写顺序和 CSS 动画对布局与绘制的影响。',
         cases: [
           { to: '/layout-shifts', title: '布局偏移（CLS）', description: '比较有无占位时卡片的位移，在 DevTools 中观察布局偏移。' },
           { to: '/reflow', title: '重排优化（Reflow）', description: '给条形统一加宽 10px，对比交替读写与批量读写引起的同步布局。' },
+          { to: '/repaint', title: '重绘优化（Repaint）', description: '让商品卡片的阴影淡入淡出，对比两种 CSS 动画的重绘区域。' },
         ],
       },
       {
