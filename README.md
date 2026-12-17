@@ -57,6 +57,10 @@ pnpm run dev
 
 打开 `/data-url`，从「性能优化 → 资源加载」也能进入。点击「加载两张图片」，在 Chrome DevTools 的 **Network** 面板比较同一个 PNG 的 `data:` 记录和 HTTP 请求。保持实验页面打开，切换 **Offline** 后再运行一次，观察两种加载方式各自的结果。页面还提供可编辑的文本示例，能查看百分号编码后的 URL 和 `fetch()` 读出的内容。
 
+## React Fiber 架构案例
+
+打开「React → 渲染原理 → Fiber 架构」（`/fiber`）。将按键时刻从 25 ms 拖到 85 ms，对比列表计算期间和提交期间的输入等待时间。时间轴为教学模拟，不是浏览器实测。页面还通过组件树和 `useDeferredValue` 示例讲解 React 如何暂停渲染、优先处理输入。
+
 ## 项目入口
 
 - `src/routes/` 存放文件路由和共享布局。TanStack Start 会更新 `src/routeTree.gen.ts`。

@@ -1,7 +1,7 @@
 export const siteName = 'Web 基础学习实验室'
 
 type LearningCase = {
-  to: '/lab' | '/layout-shifts' | '/reflow' | '/repaint' | '/composite' | '/script-parsing' | '/preconnect' | '/preload' | '/data-url'
+  to: '/lab' | '/layout-shifts' | '/reflow' | '/repaint' | '/composite' | '/script-parsing' | '/preconnect' | '/preload' | '/data-url' | '/fiber'
   title: string
   description: string
 }
@@ -14,7 +14,7 @@ export type Topic = {
 }
 
 export type Category = {
-  id: 'performance' | 'html' | 'css' | 'javascript'
+  id: 'performance' | 'html' | 'css' | 'javascript' | 'react'
   title: string
   description: string
   topics: Topic[]
@@ -112,6 +112,21 @@ export const catalog: Category[] = [
         title: '异步与事件循环',
         description: '观察同步代码、微任务和定时器回调如何交错执行。',
         cases: [],
+      },
+    ],
+  },
+  {
+    id: 'react',
+    title: 'React',
+    description: '从组件和状态出发，理解 React 如何更新界面。',
+    topics: [
+      {
+        id: 'rendering',
+        title: '渲染原理',
+        description: '跟踪一次更新从计算到提交的过程，理解 React 怎样安排渲染工作。',
+        cases: [
+          { to: '/fiber', title: 'Fiber 架构', description: '在列表渲染时模拟一次按键，对比同步渲染和并发渲染下的输入等待时间。' },
+        ],
       },
     ],
   },

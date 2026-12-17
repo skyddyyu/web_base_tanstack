@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompositeRouteImport } from './routes/composite'
 import { Route as DataUrlRouteImport } from './routes/data-url'
+import { Route as FiberRouteImport } from './routes/fiber'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LayoutShiftsRouteImport } from './routes/layout-shifts'
 import { Route as PreconnectRouteImport } from './routes/preconnect'
@@ -35,6 +36,11 @@ const CompositeRoute = CompositeRouteImport.update({
 const DataUrlRoute = DataUrlRouteImport.update({
   id: '/data-url',
   path: '/data-url',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FiberRoute = FiberRouteImport.update({
+  id: '/fiber',
+  path: '/fiber',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabRoute = LabRouteImport.update({
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/composite': typeof CompositeRoute
   '/data-url': typeof DataUrlRoute
+  '/fiber': typeof FiberRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/composite': typeof CompositeRoute
   '/data-url': typeof DataUrlRoute
+  '/fiber': typeof FiberRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/composite': typeof CompositeRoute
   '/data-url': typeof DataUrlRoute
+  '/fiber': typeof FiberRoute
   '/lab': typeof LabRoute
   '/layout-shifts': typeof LayoutShiftsRoute
   '/preconnect': typeof PreconnectRoute
@@ -132,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/composite'
     | '/data-url'
+    | '/fiber'
     | '/lab'
     | '/layout-shifts'
     | '/preconnect'
@@ -146,6 +156,7 @@ export interface FileRouteTypes {
     | '/'
     | '/composite'
     | '/data-url'
+    | '/fiber'
     | '/lab'
     | '/layout-shifts'
     | '/preconnect'
@@ -160,6 +171,7 @@ export interface FileRouteTypes {
     | '/'
     | '/composite'
     | '/data-url'
+    | '/fiber'
     | '/lab'
     | '/layout-shifts'
     | '/preconnect'
@@ -175,6 +187,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CompositeRoute: typeof CompositeRoute
   DataUrlRoute: typeof DataUrlRoute
+  FiberRoute: typeof FiberRoute
   LabRoute: typeof LabRoute
   LayoutShiftsRoute: typeof LayoutShiftsRoute
   PreconnectRoute: typeof PreconnectRoute
@@ -207,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/data-url'
       fullPath: '/data-url'
       preLoaderRoute: typeof DataUrlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fiber': {
+      id: '/fiber'
+      path: '/fiber'
+      fullPath: '/fiber'
+      preLoaderRoute: typeof FiberRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab': {
@@ -279,6 +299,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CompositeRoute: CompositeRoute,
   DataUrlRoute: DataUrlRoute,
+  FiberRoute: FiberRoute,
   LabRoute: LabRoute,
   LayoutShiftsRoute: LayoutShiftsRoute,
   PreconnectRoute: PreconnectRoute,

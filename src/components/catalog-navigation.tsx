@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRight, Braces, ChevronDown, ChevronRight, CodeXml, FlaskConical, PanelsTopLeft, Zap } from 'lucide-react'
+import { ArrowRight, Atom, Braces, ChevronDown, ChevronRight, CodeXml, FlaskConical, PanelsTopLeft, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { catalog, siteName, type Category, type Topic } from '@/lib/catalog'
 import { cn } from '@/lib/utils'
@@ -9,6 +9,7 @@ const categoryAppearance = {
   html: { Icon: CodeXml, colors: 'bg-orange-50 text-orange-800' },
   css: { Icon: PanelsTopLeft, colors: 'bg-sky-50 text-sky-800' },
   javascript: { Icon: Braces, colors: 'bg-violet-50 text-violet-800' },
+  react: { Icon: Atom, colors: 'bg-cyan-50 text-cyan-800' },
 }
 
 export function CategoryIcon({ id }: { id: Category['id'] }) {
