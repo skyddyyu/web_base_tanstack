@@ -1,2 +1,4 @@
 minimumReleaseAgeExclude:
   - vite@8.4.2
+  - typescript
+  - '@typescript/typescript-*'
